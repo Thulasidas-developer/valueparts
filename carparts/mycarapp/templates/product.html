@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<body class="bg">
+
+<section class="productpage">
+    <div class="container product-con text-end">
+        <div class="row">
+            <div class="col-12">
+                <div class="product-search">
+                    <form action="">
+                        <ul type="none" class="d-flex search-items">
+                            
+                            <li><input type="text"></li>
+                            <li><button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button></li>
+                            
+                           
+                            
+                            
+                           
+                        </ul>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="product-page-2">
+    <div class="container mt-5 pt-5">
+        <div class="row">
+{% for product in products %}
+{% if product.is_sale %}
+            <div class="col-lg-3 col-md-3 col-sm-3 col-4">
+                <div class="boxs">
+
+                    <div class="img-box text-center">
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="200" height="200">
+                    </div>
+                    <div class="pro-con text-center justify-content-around">
+                           <P class="pro-name">{{ product.name }}</P>
+                    <P class="pro-price"><strike><i class="fa-solid fa-indian-rupee-sign"></i>{{ product.price }}</strike><i class="fa-solid fa-indian-rupee-sign"></i> {{ product.sale_price }}</P>
+
+                     <a href="{% url 'productview' product.id %}" class="View-btn">View Details</a>
+
+                    </div>
+                     
+                  
+
+                   
+
+                </div>
+            </div>
+            {% else %}
+            <div class="col-lg-3 col-md-3 col-sm-3 col-4">
+                <div class="boxs">
+
+                    <div class="img-box text-center">
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="200" height="200">
+                    </div>
+                    <div class="pro-con text-center ">
+                            <P class="pro-name ">{{ product.name }}</P>
+                    <P class="pro-price"><i class="fa-solid fa-indian-rupee-sign"></i>{{ product.price }}</P>
+
+                    
+                     <a href="{% url 'productview' product.id %}" class="View-btn">View Details</a>
+
+                    </div>
+                    
+                     
+
+            
+
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        
+
+        </div>
+    </div>
+</section>
+
+</body>
+
+{% endblock %}

@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<title>HomePage</title>
+
+
+<body class="bg">
+    <!-- header -->
+    
+
+    <!-- page-1 -->
+
+    <section class="page-1 ">
+        <div class="container page-1-con">
+            <div class="row">
+                <div class="col-lg-6 col-md-12 left-side">
+                    <div class="home-img">
+                        <img src="{% static 'images/bg2.png' %}" alt="" class="animate__rubberBand">
+                    </div>
+
+                </div>
+                <div class="col-lg-6 col-md-12 right-side m-auto">
+                    <div class="image-con">
+                            <p class="con-1 animate__lightSpeedInRight ">WELCOME TO VALUE PARTS</p>
+                            <p class="con-2 animate__lightSpeedInRight   mb-5">In our website you can buy all branded car parts at affortable price</p>
+                            <a href="{% url 'product' %}" class="image-btn ">Shop Now <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div> 
+
+    </section>
+
+
+    <!-- page-2 -->
+
+   <section class="page-2 mt-5 pt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="title text-center mb-5 pb-5">
+                    <h2>.....BRANDS.....</h2>
+                </div>
+                <div class="brands animate__backInLeft">
+                    <ul class="brands-items d-flex p-0 m-0" type="none">
+                        <li class="img1"><a href="#"><img src="{% static 'images/brands/brand1.jpg'%}" alt="" width="200px" height="200px" ></a></li>
+                        <li class="img2"><a href="#"><img src="{% static 'images/brands/brand2.jpg'%}" alt="" width="200px" height="200px"></a></li>
+                        <li class="img3"><a href="#"><img src="{% static 'images/brands/brand3.png'%}" alt="" width="200px " height="200px"></a></li>
+                        <li class="img4"><a href="#"><img src="{% static 'images/brands/brand4.png'%}" alt="" width="200px" height="200px"></a></li>
+                        <li class="img5"><a href="#"><img src="{% static 'images/brands/brand5.png'%}" alt="" width="200px" height="200px"></a></li>
+                        <li class="img6"><a href="#"><img src="{% static 'images/brands/brand6.png'%}" alt="" width="200px" height="200px"></a></li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- page-3 -->
+ <section class="happy-customer  ">
+    <!-- <div class="piston-img text-center">
+         <img src="images/brands/piston.png" alt="">
+
+    </div> -->
+   
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center customer-title mb-5 pb-5">HAPPY CUSTOMER</h1>
+                <div class="customer-reviews">
+                    <ul class="bxslider p-0">
+                        <li class="boxs">
+                            <ul class="review-title p-0 d-flex" type="none">
+                                <li><img src="{% static 'images/reviews/review-1.png' %}" alt=""></li>
+                                <li><p>Arun</p></li>
+                                
+                            </ul>
+                            <div class="review-con">
+                                <ul type="none" class="d-flex stars p-0">
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li><i class="fa-regular fa-star"></i></li>
+                                </ul>
+                                <p>“I ordered brake pads for my Swift, and they arrived within two days! Perfect fit and great quality. Definitely buying again.”</p>
+
+                            </div>
+                            
+                        </li>
+                             <li class="boxs">
+                            <ul class="review-title p-0 d-flex" type="none">
+                                <li><img src="{% static 'images/reviews/review-2.png' %}" alt=""></li>
+                                <li><p>Bhuvi</p></li>
+                                
+                            </ul>
+                            <div class="review-con">
+                                <ul type="none" class="d-flex stars p-0">
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li><i class="fa-regular fa-star"></i></li>
+                                </ul>
+                                <p>“I ordered brake pads for my Swift, and they arrived within two days! Perfect fit and great quality. Definitely buying again.”</p>
+
+                            </div>
+                            
+                        </li>
+                             <li class="boxs">
+                            <ul class="review-title p-0 d-flex" type="none">
+                                <li><img src="{% static 'images/reviews/review-3.png' %}" alt=""></li>
+                                <li><p>Charan</p></li>
+                                
+                            </ul>
+                            <div class="review-con">
+                                  <ul type="none" class="d-flex stars p-0">
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li><i class="fa-regular fa-star"></i></li>
+                                </ul>
+                                <p>“I ordered brake pads for my Swift, and they arrived within two days! Perfect fit and great quality. Definitely buying again.”</p>
+
+                            </div>
+                            
+                        </li>
+                             <li class="boxs">
+                            <ul class="review-title p-0 d-flex" type="none">
+                                <li><img src="{% static 'images/reviews/review-4.png' %}" alt=""></li>
+                                <li><p>Das</p></li>
+                                
+                            </ul>
+                            <div class="review-con">
+                                   <ul type="none" class="d-flex stars p-0">
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li><i class="fa-regular fa-star"></i></li>
+                                </ul>
+                                <p>“I ordered brake pads for my Swift, and they arrived within two days! Perfect fit and great quality. Definitely buying again.”</p>
+
+                            </div>
+                            
+                        </li>
+                          <li class="boxs">
+                            <ul class="review-title p-0 d-flex" type="none">
+                                <li><img src="{% static 'images/reviews/review-5.png' %}" alt=""></li>
+                                <li><p>Elango</p></li>
+                                
+                            </ul>
+                            <div class="review-con">
+                                 <ul type="none" class="d-flex stars p-0">
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li class="act"><i class="fa-regular fa-star"></i></li>
+                                    <li><i class="fa-regular fa-star"></i></li>
+                                </ul>
+                                <p>“I ordered brake pads for my Swift, and they arrived within two days! Perfect fit and great quality. Definitely buying again.”</p>
+
+                            </div>
+                            
+                        </li>
+                        
+                        
+                   
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<section class="feedback mt-5 pt-5">
+    <div class="container feedback-bg">
+        <div class="row ">
+            <div class="col-lg-6 col-md-12">
+                <h1 class="text-center">Feedback</h1>
+                <div class="feedbackform animate__backInLeft">
+                    <form action="">
+                        <table>
+                            <tr><td><label for="name">Name</label></td><td><input type="text"></td></tr>
+                            <tr><td><label for="product">Product Name</label></td><td><input type="text"></td></tr>
+                            <tr><td><label for="feedback">Feedback</label></td><td><input type="textarea"></td></tr>
+                            <tr><td><a href="#" class="feed-btn">Send <i class="fa-solid fa-square-arrow-up-right"></i></a></td></tr>
+                            
+                        </table>
+                    </form>
+
+
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12">
+                <h1 class="text-center">CONTACT US</h1>
+                <div class="contact-box animate__backInRight">
+                    <h6>Address</h6>
+                    <p>32A/22, Ganesh Nagar, Kavandam Palayam, Coimbatore, Tamil Nadu 641029</p>
+                    <ul class="d-flex p-0" type="none">
+                        <li><a href="#"><i class="fa-brands fa-square-instagram"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-square-facebook"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-telegram"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-square-x-twitter"></i></a></li>
+                        <li><a href="https://maps.app.goo.gl/YkA1AzaVzB4gBdNo6"><i class="fa-solid fa-location-dot"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="map mt-5 pt-5">
+    <div class="conatiner">
+        <div class="row">
+            <div class="col-12">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8483.474556031162!2d76.94551249999999!3d11.056503000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba85937b15c724b%3A0x9a62117dbb212c72!2sApp%20Innovation%20Technologies%20Pvt%20Ltd%20-%20Unit%20II!5e1!3m2!1sen!2sin!4v1762930517563!5m2!1sen!2sin" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    
+</body>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bxslider@4.2.17/dist/jquery.bxslider.min.js"></script>
+<script>
+      $(document).ready(function(){
+         $('.bxslider').bxSlider({
+  minSlides: 4,
+  maxSlides: 4,
+  slideWidth: 500,
+  slideMargin: 10,
+  ticker: true,
+  speed: 10000
+});
+      });
+</script>
+
+{% endblock %}

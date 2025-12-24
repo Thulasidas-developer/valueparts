@@ -1,0 +1,47 @@
+{% block content %}
+<header class="home-header">
+        <div class="container">
+            <div class="row header-nav">
+                <div class="col-lg-6 col-md-12">
+                    <div class="cmp-name">
+                        <p>Value Parts.....<i class="fa-solid fa-gear"></i></p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-12">
+                    <ul class="navbars d-flex justify-content-between p-0" type="none">
+                            <li><a href="{% url 'home' %}" class="nav-items " id="act">Home <i class="fa-solid fa-house"></i></a></li>
+                            <li><a href="{% url 'product' %}" class="nav-items">Product<i class="fa-solid fa-box"></i></a></li>
+                            <li><a href="{% url 'cart_summary' %}" class="nav-items">Cart <i class="fa-solid fa-cart-shopping"></i><span class="badge bg-dark text-white ms-1 rounded-pill" id="cart_quantity">
+    {{ cart|length }}
+</span>
+</a></li>
+                            <li><a href="{% url 'about' %}" class="nav-items">About <i class="fa-solid fa-address-card"></i></a></li>
+                            <li class="cate-link"><a href="" class="nav-items">Categories</a>
+                                <ul class="Categories-link" type="none">
+                                    <li><a href="{% url 'interior' %}" class="mt-3">Interior</a></li>
+                                    <li><a href="{% url 'exterior' %}">Exterior</a></li>
+                                    <li><a href="{% url 'spareparts' %}">Spare Parts</a></li>
+                                    <li><a href="{% url 'wheels' %}">Wheels</a></li>
+                                </ul>
+                            
+                            </li>
+                            <li class="act-link" ><a href="" class="nav-items">Account</a>
+
+                                <ul class="account-link p-0 text-center" type="none">
+                                    {% if user.is_authenticated %}
+                                      <li><a href="{% url 'logout' %}" class="">Logout</a></li>
+                                    
+                                     {% else %}
+                                     <li><a href="{% url 'login' %}"class="">Login</a></li>
+                                    <li><a href="{% url 'register' %}"class="">Register</a></li>
+
+                                  
+                                     {% endif %}
+                                </ul>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+{%endblock%}

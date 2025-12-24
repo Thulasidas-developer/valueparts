@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="cartpage">
+    <div class="container cart-con pb-5">
+        <div class="row">
+            
+            {% if cart_products %}
+                <div class="col-12 text-center">
+                    <h1>Your Cart</h1>
+
+                    <table class="cart-view" border="1" style="width:100%; text-align:center;">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in cart_products %}
+                                <tr>
+                                    <!-- Product Image + Name -->
+                                    <td>
+                                        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="120">
+                                        <br>
+                                        {{ product.name }}
+                                    </td>
+
+                                    <!-- Price -->
+                                    <td>
+                                        {% if product.is_sale %}
+                                            <strike>₹ {{ product.price }}</strike><br>
+                                            ₹ {{ product.sale_price }}
+                                        {% else %}
+                                            ₹ {{ product.price }}
+                                        {% endif %}
+                                    </td>
+
+                                    <!-- Quantity dropdown -->
+                                    <td>
+                                        <select id="select{{ product.id }}" class="form-select w-50 mx-auto">
+                                            {# show current quantity from quantities dict #}
+                                            {% for key, value in quantities.items %}
+                                                {% if key == product.id|stringformat:"s" %}
+                                                    <option selected>{{ value }}</option>
+                                                {% endif %}
+                                            {% endfor %}
+
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                        </select>
+                                    </td>
+
+                                    <!-- Buttons -->
+                                    <td>
+                                        <button type="button"
+                                                data-index="{{ product.id }}"
+                                                class="btn btn-sm btn-secondary update-cart">
+                                            Update
+                                        </button>
+
+                                        <button type="button"
+                                                data-index="{{ product.id }}"
+                                                class="btn btn-sm btn-danger delete-product">
+                                            Remove
+                                        </button>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+                <div class="col-12 text-center">
+                    <h2>Your cart is empty</h2>
+                    <a href="{% url 'product' %}" class="btn btn-primary mt-3">
+                        Continue Shopping
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+
+{# jQuery #}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+  // UPDATE CART
+  $(document).on('click','.update-cart', function(e){
+    e.preventDefault();
+
+    var productid = $(this).data('index');
+
+    $.ajax({
+      type: 'POST',
+      url: "{% url 'cart_update' %}",
+      data: {
+        product_id: productid,
+        product_qty: $('#select' + productid + ' option:selected').text(),
+        csrfmiddlewaretoken: '{{ csrf_token }}',
+        action: 'post'
+      },
+      success: function(json){
+        // you can reload or show a message
+        location.reload();
+      },
+      error: function(xhr, errmsg, err){
+        console.log(err);
+      }
+    });
+  });
+
+  // DELETE FROM CART
+  $(document).on('click','.delete-product', function(e){
+    e.preventDefault();
+
+    var productid = $(this).data('index');
+
+    $.ajax({
+      type: 'POST',
+      url: "{% url 'cart_delete' %}",
+      data: {
+        product_id: productid,
+        csrfmiddlewaretoken: '{{ csrf_token }}',
+        action: 'post'
+      },
+      success: function(json){
+        // After delete, reload cart page
+        location.reload();
+      },
+      error: function(xhr, errmsg, err){
+        console.log(err);
+      }
+    });
+  });
+</script>
+
+{% endblock %}
